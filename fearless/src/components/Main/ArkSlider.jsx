@@ -4,7 +4,7 @@ import gsap from "gsap";
 function ArkSlider() {
   const slideWidth = 200;
   const slideHeight = 275;
-  const slideGap = 100;
+  const slideGap = window.innerWidth < 768 ? 220 : 100;
   const slideCount = 9;
   const arcDepth = 200;
   const centerLift = 100;
@@ -24,6 +24,8 @@ function ArkSlider() {
   let windowCenterX = windowWidth / 2;
   let arcBaselineY = windowHeight * 0.4;
 
+  const isMobile = window.innerWidth<768;
+
   useEffect(() => {
 const slideElements = sliderRef.current.querySelectorAll(".slide");
     function computeSlideTransform(slideIndex, scrollOffset) {
@@ -34,7 +36,15 @@ const slideElements = sliderRef.current.querySelectorAll(".slide");
       if (wrappedOffsetX > trackWidth / 2) wrappedOffsetX -= trackWidth;
 
       const slideCenterX = windowCenterX + wrappedOffsetX;
-
+      if(isMobile){
+        return {
+      x: slideCenterX - slideWidth / 2,
+      y: windowHeight / 2 - slideHeight / 2,
+      width: slideWidth,
+      height: slideHeight,
+      zIndex: 1
+    };
+      }
       const normalizedDist =
         (slideCenterX - windowCenterX) / (windowWidth * 0.5);
 
@@ -76,6 +86,17 @@ const slideElements = sliderRef.current.querySelectorAll(".slide");
     let scrollTarget = 0;
     let scrollCurrent = 0;
 
+ // MOBILE TOUCH SUPPORT
+    let startX = 0;
+
+    sliderRef.current.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    sliderRef.current.addEventListener("touchmove", (e) => {
+      const delta = startX - e.touches[0].clientX;
+      scrollTarget += delta * 0.5;
+    });
     sliderRef.current.addEventListener(
       "wheel",
       (e) => {
@@ -104,11 +125,11 @@ const slideElements = sliderRef.current.querySelectorAll(".slide");
   }, []);
 
   return (
-    <div ref={sliderRef} className="images relative overflow-hidden h-screen w-full">
+    <div ref={sliderRef} className="images relative  overflow-hidden h-screen w-full">
     {images.map((image, index) => (
       <div
         key={index}
-        className="slide absolute rounded-lg"
+        className="slide absolute  rounded-lg"
         style={{ width: "200px", height: "275px" }}
       >
         <img

@@ -35,35 +35,19 @@ function Hero() {
   return (
     <div className="h-screen  bg-black">
       
-      <div className=" container h-full relative relative">
+      <div className=" container  h-full relative relative">
         <div ref={textRef} className="text sticky top-0 overflow-hidden text-center pt-10 ">
-        <h1 className="font-[font1] text-[15vw]  leading-[15vw]">
+        <h1 className="font-[font1] lg:text-[15vw] md:text-[15vw]  lg:leading-[15vw] md:leading-[15vw] text-[20vw] sm:text-[18vw] sm:flex sm:items-center sm:justify-center leading-[19.7vw] sm:pt-20 pt-24 md:pt-0 lg:pt-0">
           Fearless Soul
         </h1>
       </div>
-      <div>
+      <div className="-mt-24 md:mt-0 lg:mt-0">
         
       <ArkSlider/>
       </div>
-        {/* <div ref={mountain} className="images flex absolute -bottom-26 h-[35vw] w-[] overflow-hidden">
-          <img
-            className="object-contain  h-full w-full "
-            src="/images/mountains2.png"
-            alt=""
-          />
-          <img
-            className="object-contain  h-full w-full "
-            src="/images/mountains2.png"
-            alt=""
-          />
-        </div> */}
-        {/* <div ref={statue} className="secondImage absolute bottom-0 h-[32vw] left-1/2 -translate-x-1/2 overflow-hidden">
-          <img
-            className="h-full w-full object-cover"
-            src="/images/statue.png"
-            alt=""
-          />
-        </div> */}
+       <div className="flex items-center justify-center lg:hidden md:hidden -mt-42">
+        <button className="bg-white text-black font-[font1] text-3xl px-5 rounded-lg uppercase">Shop</button>
+       </div>
       </div>
     </div>
   );
