@@ -1,11 +1,9 @@
 import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/all";
-import { SplitText } from "gsap/all";
+import { ScrollTrigger, SplitText } from "gsap/all";
 
-gsap.registerPlugin(ScrollTrigger);
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 function Story() {
   const paraRef = useRef(null);
@@ -13,22 +11,14 @@ function Story() {
   const h2Ref = useRef(null);
   const h3Ref = useRef(null);
   const h4Ref = useRef(null);
+
   useGSAP(() => {
-    let split = new SplitText(paraRef.current, {
-      type: "lines",
-    });
-    let h1split = new SplitText(h1Ref.current,{
-      type:"words"
-    })
-    let h2split = new SplitText(h2Ref.current,{
-      type:"words"
-    })
-    let h3split = new SplitText(h3Ref.current,{
-      type:"words"
-    })
-    let h4split = new SplitText(h4Ref.current,{
-      type:"words"
-    })
+    const split = new SplitText(paraRef.current, { type: "lines" });
+
+    const h1split = new SplitText(h1Ref.current, { type: "words" });
+    const h2split = new SplitText(h2Ref.current, { type: "words" });
+    const h3split = new SplitText(h3Ref.current, { type: "words" });
+    const h4split = new SplitText(h4Ref.current, { type: "words" });
 
     gsap.fromTo(
       split.lines,
@@ -47,93 +37,92 @@ function Story() {
           end: "bottom 50%",
           scrub: true,
         },
-      },
+      }
     );
-    // animation for the headings
-    gsap.fromTo(h1split.words,{
-      y:200,
 
-    },{
-      y:0,
-      scrollTrigger:{
-        trigger:h1Ref.current,
-        start:"top 70%",
-        end:"top 45%",
-        scrub:true
-      }
-    })
-    gsap.fromTo(h2split.words,{
-      y:200,
+    const headings = [
+      { el: h1split.words, trigger: h1Ref.current, start: "top 70%", end: "top 45%" },
+      { el: h2split.words, trigger: h2Ref.current, start: "top 60%", end: "top 35%" },
+      { el: h3split.words, trigger: h3Ref.current, start: "top 50%", end: "top 25%" },
+      { el: h4split.words, trigger: h4Ref.current, start: "top 40%", end: "top 20%" },
+    ];
 
-    },{
-      y:0,
-      scrollTrigger:{
-        trigger:h2Ref.current,
-        start:"top 60%",
-        end:"top 35%",
-        scrub:true
-      }
-    })
-    gsap.fromTo(h3split.words,{
-      y:200,
+    headings.forEach((item) => {
+      gsap.fromTo(
+        item.el,
+        { y: 200 },
+        {
+          y: 0,
+          stagger: 0.05,
+          scrollTrigger: {
+            trigger: item.trigger,
+            start: item.start,
+            end: item.end,
+            scrub: true,
+          },
+        }
+      );
+    });
+  }, []);
 
-    },{
-      y:0,
-      scrollTrigger:{
-        trigger:h3Ref.current,
-        start:"top 50%",
-        end:"top 25%",
-        scrub:true
-      }
-    })
-    gsap.fromTo(h4split.words,{
-      y:200,
-
-    },{
-      y:0,
-      scrollTrigger:{
-        trigger:h4Ref.current,
-        start:"top 40%",
-        end:"top 20%",
-        scrub:true
-      }
-    })
-  });
   return (
-    <div className="flex flex-col items-center relative   justify-center">
+    <div className="flex flex-col items-center relative justify-center w-full">
+      {/* Story paragraph */}
       <p
         ref={paraRef}
-        className="font-[font6] sticky top-0 h-screen flex items-center justify-center w-1/2 text-center text-[2vw]"
+        className="font-[font6] sticky top-0 h-screen flex items-center justify-center w-[90%] md:w-[70%] lg:w-1/2 text-center text-[5vw] md:text-[3vw] lg:text-[2vw] leading-relaxed"
       >
         Every great brand begins with a vision. Ours started with the belief
-        that clothing should express confidence and individuality. Each piece we
-        create blends modern design with comfort and quality, so you can wear
-        not just fashion, but a statement.
+        that clothing should express confidence and individuality. Each piece
+        we create blends modern design with comfort and quality, so you can
+        wear not just fashion, but a statement.
       </p>
-      <div className="h-screen   w-full">
-        <div className="h-full w-full   relative bg-red-600 rounded-t-4xl">
-          <div className="flex items-center justify-between text-black font-[font5] px-10 py-10">
-            <div className="leftsideDetails flex flex-col gap-5">
-              <h1 ref={h1Ref}  className="text-[7vw] leading-[7vw] overflow-hidden text-center bg-black rounded-full text-red-600 px-8">
-                Meet With{" "}
+
+      {/* Owner section */}
+      <div className="h-screen w-full px-4 md:px-8 lg:px-0">
+        <div className="h-full w-full relative bg-red-600 rounded-t-[40px] py-16 md:py-20">
+          <div className="flex flex-col md:flex-row items-center md:items-start justify-between text-black font-[font5] gap-10 md:gap-0 px-4 md:px-10">
+
+            {/* Left Side */}
+            <div className="flex flex-col gap-5 items-center md:items-start">
+              <h1
+                ref={h1Ref}
+                className="text-[12vw] md:text-[8vw] lg:text-[7vw] leading-[12vw] md:leading-[8vw] lg:leading-[7vw] overflow-hidden text-center bg-black rounded-full text-red-600 px-6 md:px-8"
+              >
+                Meet With
               </h1>
-              <h2 ref={h2Ref} className="text-[7vw] overflow-hidden leading-[7vw] text-center bg-black rounded-full text-red-600 ">
-                Owner{" "}
+
+              <h2
+                ref={h2Ref}
+                className="text-[12vw] md:text-[8vw] lg:text-[7vw] leading-[12vw] md:leading-[8vw] lg:leading-[7vw] overflow-hidden text-center bg-black rounded-full text-red-600 px-6 md:px-8"
+              >
+                Owner
               </h2>
             </div>
-            <div className="righsideDetails flex gap-5 flex-col ">
-              <h3 ref={h3Ref} className="text-center text-[7vw] overflow-hidden leading-[7vw] bg-black rounded-full text-red-600 px-8">
-                Naman{" "}
+
+            {/* Right Side */}
+            <div className="flex flex-col gap-5 items-center md:items-end">
+              <h3
+                ref={h3Ref}
+                className="text-[12vw] md:text-[8vw] lg:text-[7vw] leading-[12vw] md:leading-[8vw] lg:leading-[7vw] overflow-hidden text-center bg-black rounded-full text-red-600 px-6 md:px-8"
+              >
+                Naman
               </h3>
-              <h4 ref={h4Ref} className="text-center text-[7vw] overflow-hidden leading-[7vw] bg-black rounded-full text-red-600 px-8">
-                Dadwal{" "}
+
+              <h4
+                ref={h4Ref}
+                className="text-[12vw] md:text-[8vw] lg:text-[7vw] leading-[12vw] md:leading-[8vw] lg:leading-[7vw] overflow-hidden text-center bg-black rounded-full text-red-600 px-6 md:px-8"
+              >
+                Dadwal
               </h4>
             </div>
           </div>
+
+          {/* Image */}
           <img
-            className=" bottom-0 left-1/2 z-10 -translate-x-1/2 absolute"
+            className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[99%]   z-10"
             src="/images/Nannu.png"
-            alt=""
+            alt="Owner"
           />
         </div>
       </div>

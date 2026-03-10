@@ -1,263 +1,90 @@
-import React, { useRef } from "react";
+import React from "react";
 import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/all";
 
-gsap.registerPlugin(ScrollTrigger);
-function Produts() {
-  const imageRef = useRef(null);
+function Products() {
+  const products = [
+    { img: "/images/shirt!!.png", name: "Trendy T-shirt", price: "₹2,300" },
+    { img: "/images/product/1.png", name: "Trendy T-shirt", price: "₹2,300" },
+    { img: "/images/product/2.png", name: "Trendy T-shirt", price: "₹2,300" },
+    { img: "/images/product/3.png", name: "Trendy T-shirt", price: "₹2,300" },
+    { img: "/images/product/4.png", name: "Trendy T-shirt", price: "₹2,300" },
+    { img: "/images/shirt!!.png", name: "Trendy T-shirt", price: "₹2,300" },
+    { img: "/images/shirt2.png", name: "Trendy T-shirt", price: "₹2,300" },
+  ];
 
   const handleEnter = (e) => {
-      const img = e.currentTarget.querySelector("img");
+    const img = e.currentTarget.querySelector("img");
 
     gsap.to(img, {
-      scale: 1.3,
-      duration: 0.03,
-      ease: "power1.inOut",
+      scale: 1.25,
+      duration: 0.25,
+      ease: "power2.out",
     });
   };
+
   const handleLeave = (e) => {
-      const img = e.currentTarget.querySelector("img");
+    const img = e.currentTarget.querySelector("img");
 
     gsap.to(img, {
       scale: 1,
-      duration: 0.03,
-      ease: "power1.inOut",
+      duration: 0.25,
+      ease: "power2.out",
     });
   };
+
   return (
-    <div className="h- py-26">
+    <section className=" md:py-24 lg:py-28">
+      {/* Title */}
       <div>
-        <h1 className="font-[font5] text-center uppercase text-[5vw]">
+        <h1 className="font-[font5] text-center uppercase text-3xl md:text-4xl lg:text-5xl">
           Our Collection
         </h1>
       </div>
-      z
-        <div className="listOfProdcts flex flex-wrap items-center justify-start  gap-5 px-20">
-        {/* products */}
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/shirt!!.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
 
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
+      {/* Products Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 px-6 md:px-10 lg:px-20 mt-12">
+        {products.map((product, index) => (
+          <div
+            key={index}
+            className="group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 w-full transition-all duration-300 hover:translate-y-[-6px]"
+          >
+            {/* Image */}
+            <div
+              onMouseEnter={handleEnter}
+              onMouseLeave={handleLeave}
+              className="mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
+            >
+              <img
+                className="max-h-[180px] w-auto object-contain"
+                src={product.img}
+                alt={product.name}
+              />
             </div>
 
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
+            {/* Details */}
+            <div className="w-full space-y-2">
+              <div className="flex justify-between items-start">
+                <h2 className="text-white text-lg font-bold">
+                  {product.name}
+                </h2>
+                <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
+                  New
+                </span>
+              </div>
 
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
-          </div>
-        </div>
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/product/1.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                Premium minimalist design.
+              </p>
 
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
+              <h3 className="text-white font-semibold mt-2">
+                Price {product.price}
+              </h3>
             </div>
-
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
-
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
           </div>
-        </div>
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/product/2.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
-
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
-            </div>
-
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
-
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
-          </div>
-        </div>
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/product/3.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
-
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
-            </div>
-
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
-
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
-          </div>
-        </div>
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/product/4.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
-
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
-            </div>
-
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
-
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
-          </div>
-        </div>
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/shirt!!.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
-
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
-            </div>
-
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
-
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
-          </div>
-        </div>
-        <div className="product-card group relative flex flex-col items-center bg-zinc-900 rounded-2xl p-6 lg:w-[20vw] transition-all duration-300">
-          {/* Image Container: Fixed height (h-48) ensures it doesn't get too big */}
-          <div
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
-            className="image-wrapper mb-6 w-full h-48 bg-white rounded-xl shadow-xl border border-zinc-800 flex items-center justify-center overflow-visible"
-          >
-            <img
-              ref={imageRef}
-              className="h-54 pb-5  w-auto object- transition-transform duration-500 group-hover:scale-110"
-              src="/images/shirt2.png"
-              alt="Trendy T-shirt"
-            />
-          </div>
-
-          {/* Details: Standard flow */}
-          <div className="details w-full space-y-2">
-            <div className="flex justify-between items-start">
-              <h2 className="text-white text-lg font-bold">Trendy T-shirt</h2>
-              <span className="text-zinc-500 text-xs font-medium bg-zinc-800 px-2 py-1 rounded">
-                New
-              </span>
-            </div>
-
-            <p className="text-zinc-400 text-sm leading-relaxed">
-              Premium minimalist design.
-            </p>
-
-            <h3 className="text-white font-semibold mt-2">Price ₹2,300</h3>
-          </div>
-        </div>
-        
-        
+        ))}
       </div>
-      
-    </div>
+    </section>
   );
 }
 
-export default Produts;
+export default Products;

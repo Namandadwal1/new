@@ -41,11 +41,11 @@ function Hero() {
           Fearless Soul
         </h1>
       </div>
-      <div className="-mt-24 md:mt-0 lg:mt-0">
+      <div className="-mt-32 md:mt-0 lg:mt-0">
         
       <ArkSlider/>
       </div>
-       <div className="flex items-center justify-center lg:hidden md:hidden -mt-42">
+       <div className="flex items-center justify-center lg:hidden md:hidden -mt-42 ">
         <button className="bg-white text-black font-[font1] text-3xl px-5 rounded-lg uppercase">Shop</button>
        </div>
       </div>
